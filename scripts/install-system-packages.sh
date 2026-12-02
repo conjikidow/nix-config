@@ -81,11 +81,11 @@ check_host() {
   fi
 }
 
-enable_apt_source() {
-  local sources_path="$1"
+refresh_google_chrome_repository() {
+  local cron_path='/etc/cron.daily/google-chrome'
 
-  if [[ -f ${sources_path} ]] && grep -Eq '^Enabled:[[:space:]]*no[[:space:]]*$' "${sources_path}"; then
-    sudo sed -i -E '/^Enabled:[[:space:]]*no[[:space:]]*$/d' "${sources_path}"
+  if [[ -x ${cron_path} ]]; then
+    sudo "${cron_path}"
   fi
 }
 
@@ -155,7 +155,7 @@ install_system_packages() {
 
   configure_slack_repository
   configure_vscode_repository
-  enable_apt_source "${apt_sources_dir}/google-chrome.sources"
+  refresh_google_chrome_repository
 
   sudo apt-get update
   sudo apt-get --yes install ubuntu-restricted-addons slack-desktop code

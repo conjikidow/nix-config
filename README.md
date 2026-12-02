@@ -100,6 +100,21 @@ Use `.#user-desktop` in that command on a desktop host.
 > `NIX_CONFIG` is only needed on this first run,
 > because the shared ISSL configuration enables those features once it is applied.
 
+### 5. Install Applications Outside Nix
+
+On a desktop host, some software, such as Google Chrome and Slack, comes from apt instead of this configuration.
+[`scripts/install-system-packages.sh`](scripts/install-system-packages.sh) installs it, together with the apt repositories that keep it up to date.
+
+Run the script once, as your normal user and separately from `home-manager switch`:
+
+```sh
+./scripts/install-system-packages.sh
+```
+
+It calls `sudo` for the steps that need it, so it asks for your password.
+Running it again is safe: it rewrites the repository settings and installs any package that is missing.
+Run it again after upgrading to a new Ubuntu release, which disables third-party apt repositories, to turn them back on.
+
 ## Agent Skills
 
 This repository ships skills for coding agents that support [Agent Skills](https://agentskills.io) (e.g. Codex or Claude Code).

@@ -14,6 +14,13 @@
   config = lib.mkIf config.local.desktop.enable {
     fonts.fontconfig.enable = true;
 
-    home.packages = [ pkgs.nerd-fonts.ubuntu-sans ];
+    home.packages = [
+      pkgs.corefonts
+      pkgs.font-awesome
+      pkgs.ipafont
+      pkgs.nerd-fonts.ubuntu-sans
+      pkgs.noto-fonts-cjk-sans-static
+      pkgs.noto-fonts-cjk-serif-static
+    ];
   };
 }

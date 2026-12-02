@@ -61,8 +61,6 @@ let
       apps = [
         "snap-store_snap-store.desktop"
         "update-manager.desktop"
-        "software-properties-gtk.desktop"
-        "software-properties-drivers.desktop"
         "firmware-updater_firmware-updater.desktop"
         "org.gnome.Extensions.desktop"
       ];
@@ -127,8 +125,12 @@ in
       };
 
       "org/gnome/desktop/interface" = {
+        accent-color = "teal";
         clock-show-seconds = true;
         clock-show-weekday = true;
+        color-scheme = "prefer-dark";
+        gtk-theme = "Yaru-prussiangreen-dark";
+        icon-theme = "Yaru-prussiangreen-dark";
         show-battery-percentage = true;
       };
 

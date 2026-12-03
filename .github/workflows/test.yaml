@@ -134,7 +134,7 @@ jobs:
     needs: determine-changes
     if: needs.determine-changes.outputs.test == 'true'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -151,13 +151,6 @@ jobs:
 
       - name: Remove Google Chrome
         run: sudo apt-get --yes purge google-chrome-stable
-
-      - name: Remove the user from the dialout group
-        run: |
-          user_name="$(id -un)"
-          if [[ " $(id -nG "${user_name}") " == *' dialout '* ]]; then
-            sudo gpasswd --delete="${user_name}" dialout
-          fi
 
       - name: Install the OpenSSH server
         run: |

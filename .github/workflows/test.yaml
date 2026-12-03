@@ -50,6 +50,7 @@ jobs:
               - '!recipes/*/README.md'
             test:
               - 'home-modules/**'
+              - 'tests/**'
               - 'flake.nix'
               - 'flake.lock'
               - '.github/workflows/test.yaml'

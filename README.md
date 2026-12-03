@@ -112,6 +112,8 @@ Run the script once, as your normal user and separately from `home-manager switc
 ```
 
 It calls `sudo` for the steps that need it, so it asks for your password.
+Besides the packages, it applies a few system settings that need root,
+and it prints any step left for you to take, such as logging out and back in.
 Running it again is safe: it rewrites the repository settings and installs any package that is missing.
 Run it again after upgrading to a new Ubuntu release, which disables third-party apt repositories, to turn them back on.
 

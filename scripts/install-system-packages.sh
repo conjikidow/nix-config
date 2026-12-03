@@ -8,8 +8,37 @@ set -euo pipefail
 apt_keyrings_dir='/etc/apt/keyrings'
 apt_sources_dir='/etc/apt/sources.list.d'
 slack_keyring_path="${apt_keyrings_dir}/slack.asc"
+tailscale_keyring_path='/usr/share/keyrings/tailscale-archive-keyring.gpg'
 vscode_keyring_path='/usr/share/keyrings/microsoft.gpg'
+sshd_password_config_path='/etc/ssh/sshd_config.d/10-disable-password-authentication.conf'
 download_dir=''
+
+system_packages=(
+  code
+  deja-dup
+  gnome-shell-extension-prefs
+  gnome-snapshot
+  ibus-mozc
+  libreoffice-calc
+  libreoffice-gnome
+  libreoffice-impress
+  libreoffice-math
+  libreoffice-style-yaru
+  libreoffice-writer
+  mozc-utils-gui
+  network-manager-l2tp-gnome
+  remmina
+  showtime
+  simple-scan
+  slack-desktop
+  tailscale
+  ubuntu-restricted-addons
+  usb-creator-gtk
+)
+
+user_groups=(
+  dialout
+)
 
 require_command() {
   local command_name="$1"
@@ -47,6 +76,24 @@ is_ubuntu() {
   )
 }
 
+ubuntu_codename() {
+  (
+    unset VERSION_CODENAME
+
+    if [[ -r /etc/os-release ]]; then
+      # shellcheck source=/dev/null
+      . /etc/os-release
+    fi
+
+    if [[ -z ${VERSION_CODENAME-} ]]; then
+      echo 'Could not determine the Ubuntu codename from /etc/os-release.' >&2
+      exit 1
+    fi
+
+    printf '%s\n' "${VERSION_CODENAME}"
+  )
+}
+
 is_installed() {
   local package_name="$1"
   local status=''
@@ -73,6 +120,7 @@ check_host() {
   require_command gpg
   require_command dpkg
   require_command dpkg-query
+  require_command systemctl
 
   architecture="$(dpkg --print-architecture)"
   if [[ ${architecture} != 'amd64' ]]; then
@@ -130,9 +178,51 @@ configure_slack_repository() {
   write_apt_source slack "${slack_keyring_path}" https://packagecloud.io/slacktechnologies/slack/debian/ jessie
 }
 
+configure_tailscale_repository() {
+  local codename=''
+
+  codename="$(ubuntu_codename)"
+
+  install_apt_key "https://pkgs.tailscale.com/stable/ubuntu/${codename}.noarmor.gpg" "${tailscale_keyring_path}"
+  write_apt_source tailscale "${tailscale_keyring_path}" https://pkgs.tailscale.com/stable/ubuntu "${codename}"
+}
+
 configure_vscode_repository() {
   install_apt_key https://packages.microsoft.com/keys/microsoft.asc "${vscode_keyring_path}"
   write_apt_source vscode "${vscode_keyring_path}" https://packages.microsoft.com/repos/code stable
+}
+
+disable_ssh_password_authentication() {
+  sudo install -m 0755 -d "${sshd_password_config_path%/*}"
+  printf '%s\n' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' \
+    | sudo tee "${sshd_password_config_path}" > /dev/null
+
+  if systemctl is-active --quiet ssh.service; then
+    sudo sshd -t
+    sudo systemctl reload ssh.service
+  fi
+}
+
+add_user_to_groups() {
+  local user_name=''
+  local configured_groups=''
+  local session_groups=''
+  local group_name=''
+
+  user_name="$(id -un)"
+  configured_groups=" $(id -nG "${user_name}") "
+  session_groups=" $(id -nG) "
+
+  for group_name in "${user_groups[@]}"; do
+    if [[ ${configured_groups} != *" ${group_name} "* ]]; then
+      sudo usermod --append --groups "${group_name}" "${user_name}"
+      echo "Added ${user_name} to the ${group_name} group."
+    fi
+
+    if [[ ${session_groups} != *" ${group_name} "* ]]; then
+      echo "Log out and back in for the ${group_name} group to take effect."
+    fi
+  done
 }
 
 install_google_chrome() {
@@ -154,13 +244,20 @@ install_system_packages() {
   chmod 0755 "${download_dir}"
 
   configure_slack_repository
+  configure_tailscale_repository
   configure_vscode_repository
   refresh_google_chrome_repository
 
   sudo apt-get update
-  sudo apt-get --yes install ubuntu-restricted-addons slack-desktop code
+  sudo apt-get --yes install "${system_packages[@]}"
 
   install_google_chrome
+  disable_ssh_password_authentication
+  add_user_to_groups
+
+  if ! tailscale status > /dev/null 2>&1; then
+    echo 'Run "sudo tailscale up" to connect this machine to your tailnet.'
+  fi
 }
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then

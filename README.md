@@ -64,7 +64,25 @@ Your Git identity is already set in [`home-modules/git/git.nix`](home-modules/gi
 
 For other Git settings and any further customization, see [Customize Your Configuration](#customize-your-configuration).
 
-### 4. Apply the Configuration
+### 4. Install Applications Outside Nix
+
+On a desktop host, some software, such as Google Chrome and Slack, comes from apt instead of this configuration.
+[`scripts/install-system-packages.sh`](scripts/install-system-packages.sh) installs it, together with the apt repositories that keep it up to date.
+Skip this step on any other host.
+
+Run the script once, as your normal user:
+
+```sh
+./scripts/install-system-packages.sh
+```
+
+It calls `sudo` for the steps that need it, so it asks for your password.
+Besides the packages, it applies a few system settings that need root,
+and it prints any step left for you to take, such as logging out and back in.
+Running it again is safe: it rewrites the repository settings and installs any package that is missing.
+Run it again after upgrading to a new Ubuntu release, which disables third-party apt repositories, to turn them back on.
+
+### 5. Apply the Configuration
 
 > [!CAUTION]
 > The first `home-manager switch` **overwrites** the shell startup files that this configuration manages:
@@ -99,21 +117,6 @@ Use `.#user-desktop` in that command on a desktop host.
 > [!NOTE]
 > `NIX_CONFIG` is only needed on this first run,
 > because the shared ISSL configuration enables those features once it is applied.
-
-### 5. Install Applications Outside Nix
-
-On a desktop host, some software, such as Google Chrome and Slack, comes from apt instead of this configuration.
-[`scripts/install-system-packages.sh`](scripts/install-system-packages.sh) installs it, together with the apt repositories that keep it up to date.
-
-Run the script once, as your normal user and separately from `home-manager switch`:
-
-```sh
-./scripts/install-system-packages.sh
-```
-
-It calls `sudo` for the steps that need it, so it asks for your password.
-Running it again is safe: it rewrites the repository settings and installs any package that is missing.
-Run it again after upgrading to a new Ubuntu release, which disables third-party apt repositories, to turn them back on.
 
 ## Agent Skills
 

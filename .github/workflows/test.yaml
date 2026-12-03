@@ -50,6 +50,7 @@ jobs:
               - '!recipes/*/README.md'
             test:
               - 'home-modules/**'
+              - 'scripts/install-system-packages.sh'
               - 'tests/**'
               - 'flake.nix'
               - 'flake.lock'
@@ -128,6 +129,40 @@ jobs:
       override-issl-input: false
       timeout-minutes: 10
 
+  test-system-package-installation:
+    name: Test system package installation
+    needs: determine-changes
+    if: needs.determine-changes.outputs.test == 'true'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-26.04
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Remove Google Chrome
+        run: sudo apt-get --yes purge google-chrome-stable
+
+      - name: Install the OpenSSH server
+        run: |
+          sudo apt-get update
+          sudo apt-get --yes install openssh-server
+
+      - name: Start the OpenSSH server
+        run: sudo systemctl start ssh.service
+
+      - name: Test system package installation
+        run: tests/system-packages/install-system-packages-test.sh
+
   check-test-results:
     name: Check test results
     needs:
@@ -135,6 +170,7 @@ jobs:
       - check-flake
       - check-recipes
       - repository-based
+      - test-system-package-installation
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10

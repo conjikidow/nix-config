@@ -23,9 +23,8 @@ let
       apps = [
         "net.nokyan.Resources.desktop"
         "org.gnome.Logs.desktop"
-        "org.gnome.baobab.desktop"
         "org.gnome.DiskUtility.desktop"
-        "usb-creator-gtk.desktop"
+        "org.gnome.baobab.desktop"
         "desktop-security-center_desktop-security-center.desktop"
       ];
     }
@@ -33,9 +32,9 @@ let
       id = "Software";
       name = "Software";
       apps = [
-        "snap-store_snap-store.desktop"
-        "update-manager.desktop"
         "firmware-updater_firmware-updater.desktop"
+        "update-manager.desktop"
+        "snap-store_snap-store.desktop"
         "org.gnome.Extensions.desktop"
       ];
     }
@@ -43,11 +42,12 @@ let
       id = "Utilities";
       name = "Utilities";
       apps = [
+        "org.gnome.Yelp.desktop"
         "org.gnome.DejaDup.desktop"
         "org.gnome.FileRoller.desktop"
+        "usb-creator-gtk.desktop"
         "org.gnome.seahorse.Application.desktop"
         "org.gnome.Sysprof.desktop"
-        "org.gnome.Yelp.desktop"
       ];
     }
     {
@@ -55,19 +55,18 @@ let
       name = "Language & Text";
       apps = [
         "gnome-language-selector.desktop"
-        "org.freedesktop.IBus.Setup.desktop"
-        "setup-mozc.desktop"
         "org.gnome.Characters.desktop"
         "org.gnome.font-viewer.desktop"
+        "setup-mozc.desktop"
       ];
     }
     {
       id = "Accessories";
       name = "Accessories";
       apps = [
-        "org.gnome.Calculator.desktop"
         "org.gnome.Calendar.desktop"
         "org.gnome.clocks.desktop"
+        "org.gnome.Calculator.desktop"
         "org.gnome.TextEditor.desktop"
         "vim.desktop"
       ];
@@ -89,8 +88,8 @@ let
       name = "Documents";
       apps = [
         "org.gnome.Papers.desktop"
-        "com.github.jeromerobert.pdfarranger.desktop"
         "diffpdf.desktop"
+        "com.github.jeromerobert.pdfarranger.desktop"
         "simple-scan.desktop"
       ];
     }

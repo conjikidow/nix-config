@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 # Merge the managed entries ($next) into the settings file, replacing the entries this merge added last time ($prev),
-# then write the defaults of $next where the settings lack them.
+# then write the defaults of $next where the settings lack them, putting a missing `$schema` first.
 # Output the merged settings and the entries this merge added, which become $prev of the next merge.
 
 def swap(current; owned; next):
@@ -20,7 +20,9 @@ def prune(key):
 def fill(defaults):
   if type == "object" and (defaults | type) == "object" then
     reduce (defaults | keys_unsorted[]) as $key (.;
-      if has($key) then .[$key] |= fill(defaults[$key]) else .[$key] = defaults[$key] end)
+      if has($key) then .[$key] |= fill(defaults[$key])
+      elif $key == "$schema" then { ($key): defaults[$key] } + .
+      else .[$key] = defaults[$key] end)
   else . end;
 
 ($prev[0] // {}) as $p

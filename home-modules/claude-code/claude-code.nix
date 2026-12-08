@@ -18,6 +18,17 @@
   local.claudeCode.managedSettings = {
     inherit (config.local.agents) permissions;
 
+    defaults = {
+      "$schema" = "https://json.schemastore.org/claude-code-settings.json";
+      theme = "dark";
+      model = "opus";
+      modelSettings.claude-opus-5-5.effortLevel = "high";
+      attribution = {
+        pr = "";
+        sessionUrl = false;
+      };
+    };
+
     hooks.PreToolUse = [
       {
         matcher = "Bash";

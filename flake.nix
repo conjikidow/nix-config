@@ -7,7 +7,7 @@
   description = "Personal Home Manager configuration for the ISSL environment";
 
   inputs = {
-    issl.url = "github:ut-issl/issl-environment/v0.16.3";
+    issl.url = "github:ut-issl/issl-environment/v0.17.0";
     nixpkgs.follows = "issl/nixpkgs";
     home-manager.follows = "issl/home-manager";
   };

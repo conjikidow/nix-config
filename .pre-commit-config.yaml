@@ -23,18 +23,18 @@ repos:
         args: [--autofix, --no-sort-keys]
 
   - repo: https://github.com/crate-ci/typos
-    rev: 276087d9a4f06398b3e04825487805e2d7375888  # frozen: v1.52.2
+    rev: 530a344fe896d73d3051f14d9985d10463c95fba  # frozen: v1.53.0
     hooks:
       - id: typos
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: 26cd0bb1497f53caf41ea4990acfca823d866cef  # frozen: v1.11.4
+    rev: 5cc0c4cc287dae6446dfa03319daaa93bce5568f  # frozen: v1.12.1
     hooks:
       - id: tombi-format
         args: [--error-on-warnings]
 
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: 10e90d8bc9f1e08f45b243a79d7340e6d8df4020  # frozen: v0.3.11
+    rev: 14c1b1b7aa21245e09a6dc92288a975e2c26071b  # frozen: v0.4.2
     hooks:
       - id: rumdl-check
         args: [--fix]
@@ -49,14 +49,14 @@ repos:
         require_serial: true
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339  # frozen: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/scop/pre-commit-shfmt
-    rev: 479be5958357ba5ab65ce47172117348516860e9  # frozen: v3.14.1-1
+    rev: f610ff2b04f2e83e576ee003a985cff981e338fe  # frozen: v3.15.0-1
     hooks:
       - id: shfmt
         args: [--write, --simplify, --indent=2, --binary-next-line, --case-indent, --space-redirects]
@@ -80,7 +80,7 @@ repos:
       - id: no-commit-to-branch
 
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: 26cd0bb1497f53caf41ea4990acfca823d866cef  # frozen: v1.11.4
+    rev: 5cc0c4cc287dae6446dfa03319daaa93bce5568f  # frozen: v1.12.1
     hooks:
       - id: tombi-lint
         args: [--error-on-warnings]
@@ -115,12 +115,12 @@ repos:
         pass_filenames: false
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1
     hooks:
       - id: shellcheck
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: fb3d172721d67324b2b85cce07abe9caa3cea492  # frozen: v4.20.1
+    rev: 6d3654b55fa88e4204fae7c33d9d348331d96930  # frozen: v4.20.2
     hooks:
       - id: commitizen
       - id: commitizen-branch

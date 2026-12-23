@@ -7,7 +7,7 @@
   description = "Personal Home Manager configuration for the ISSL environment";
 
   inputs = {
-    issl.url = "github:ut-issl/issl-environment/v0.16.3";
+    issl.url = "github:ut-issl/issl-environment/v0.17.2";
     nixpkgs.follows = "issl/nixpkgs";
     home-manager.follows = "issl/home-manager";
   };
@@ -58,7 +58,7 @@
               local.desktop.enable = enableDesktop;
               home = {
                 inherit username homeDirectory;
-                stateVersion = "26.05";
+                stateVersion = "26.11";
               };
             }
           ]

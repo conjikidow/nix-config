@@ -229,6 +229,16 @@
   },
   packageRules: [
     {
+      matchManagers: [
+        'nix',
+      ],
+      matchDepNames: [
+        'home-manager',
+        'nixpkgs',
+      ],
+      enabled: false,
+    },
+    {
       description: 'Follow full semver release tags of GitHub Actions references, as a moving major tag such as v7 can be picked ahead of its release while minimumReleaseAge holds the release back, leaving a pin comment like # v7',
       matchManagers: [
         'github-actions',

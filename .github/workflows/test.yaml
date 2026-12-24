@@ -118,12 +118,12 @@ jobs:
           - user-desktop
     permissions:
       contents: read
-    uses: ut-issl/issl-environment/.github/workflows/test-config-repository.yaml@f3949a1cc1f148c912c8ebc3933d723e82fa3678 # v0.17.2
+    uses: ut-issl/issl-environment/.github/workflows/test-config-repository.yaml@7cfd10660462524edbf850b69ea0c17f984cea52 # v0.19.0
     with:
       os: ${{ matrix.os }}
       flake-target: ${{ matrix.flake-target }}
       common-repository: ut-issl/issl-environment
-      common-ref: 'f3949a1cc1f148c912c8ebc3933d723e82fa3678' # v0.17.2
+      common-ref: '7cfd10660462524edbf850b69ea0c17f984cea52' # v0.19.0
       user-repository: ${{ github.repository }}
       user-ref: ${{ github.sha }}
       override-issl-input: false

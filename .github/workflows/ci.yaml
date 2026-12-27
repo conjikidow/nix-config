@@ -439,7 +439,7 @@ jobs:
       - name: Lint Markdown
         uses: rvben/rumdl@fd5cb6dbca46cf91637c55567dbda6bfcdc20b06 # v0.4.4
         with:
-          version: '0.4.3'
+          version: '0.4.4'
           report-type: annotations
 
   format-nix:
